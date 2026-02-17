@@ -1,0 +1,366 @@
+/* ================= RESET ================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+/* ================= BACKGROUND ================= */
+
+.app-bg {
+  position: fixed;
+  inset: 0;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  background: #000;
+  padding: 20px;
+}
+
+/* ================= GAME CARD ================= */
+
+/* ================= GAME CARD ================= */
+
+.game-card {
+  position: relative;
+
+  width: 100%;
+  max-width: 420px;
+
+  padding: 30px;
+  border-radius: 25px;
+
+  background: #111;
+  text-align: center;
+
+  border: 1px solid rgba(255,255,255,0.08);
+
+  /* Glow */
+  box-shadow:
+    0 0 25px rgba(0,255,200,0.15),
+    0 0 50px rgba(255,0,128,0.08);
+
+  overflow: hidden;
+}
+
+/* NEON BORDER EFFECT */
+
+.game-card::before {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 25px;
+
+  background: linear-gradient(
+    90deg,
+    #ff0080,
+    #ff8c00,
+    #00ffcc,
+    #ff0080
+  );
+
+  background-size: 300% 300%;
+  animation: borderMove 6s linear infinite;
+
+  z-index: -1;
+}
+
+.game-card:hover {
+  box-shadow:
+    0 0 40px rgba(0,255,200,0.35),
+    0 0 80px rgba(255,0,128,0.25);
+}
+
+@keyframes borderMove {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 300% 50%; }
+}
+
+
+/* ================= TITLE ================= */
+
+.title {
+  font-size: 32px;
+  margin-bottom: 10px;
+
+  background: linear-gradient(90deg, #ff0080, #ff8c00, #40e0d0);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ================= SCORE ================= */
+
+.score {
+  font-size: 18px;
+  color: #aaa;
+}
+
+.score span {
+  color: #fff;
+  font-weight: bold;
+}
+
+/* ================= TIMER ================= */
+
+.timer {
+  font-size: 14px;
+  color: #aaa;
+  margin-top: 4px;
+}
+
+/* ================= PROGRESS ================= */
+
+.progress-wrapper {
+  margin: 15px 0;
+}
+
+.progress-text {
+  font-size: 14px;
+  margin-bottom: 6px;
+  color: #aaa;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 8px;
+  background: #222;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #00ffcc, #ff0080);
+  transition: width 0.4s ease;
+}
+
+/* ================= WORD SLOTS ================= */
+
+.slots {
+  margin: 25px 0;
+}
+
+.slot {
+  font-size: 24px;
+  letter-spacing: 6px;
+  margin: 6px;
+  color: #00ffcc;
+}
+
+/* SLOT ANIMATION */
+
+.slot-animate {
+  text-shadow: 0 0 15px #00ffcc;
+  animation: slotFlash 0.6s ease;
+}
+
+@keyframes slotFlash {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ================= LETTER BANK ================= */
+
+.letters {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin: 20px 0;
+  flex-wrap: wrap;
+}
+
+.letter {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+
+  background: #1a1a1a;
+  color: #fff;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  font-size: 22px;
+  font-weight: bold;
+
+  cursor: pointer;
+  transition: 0.3s;
+
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.letter:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 15px #ff0080;
+}
+
+.letter.used {
+  background: #222;
+  color: #ff0080;
+  box-shadow: 0 0 20px #ff0080;
+}
+
+/* LETTER CLICK ANIMATION */
+
+.letter-pop {
+  animation: letterBounce 0.25s ease;
+}
+
+@keyframes letterBounce {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.25); }
+  100% { transform: scale(1); }
+}
+
+/* ================= CURRENT WORD ================= */
+
+.current {
+  font-size: 24px;
+  margin: 15px;
+  letter-spacing: 6px;
+  color: #ff8c00;
+}
+
+/* ================= BUTTONS ================= */
+
+button {
+  padding: 10px 18px;
+  margin: 6px;
+  border-radius: 12px;
+  border: none;
+
+  cursor: pointer;
+  font-weight: bold;
+
+  background: #1a1a1a;
+  color: white;
+
+  border: 1px solid rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+
+button:hover {
+  box-shadow: 0 0 15px #40e0d0;
+  transform: translateY(-3px);
+}
+
+/* ================= FLOATING POINTS ================= */
+
+.floating-points {
+  position: absolute;
+  top: 70px;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 22px;
+  font-weight: bold;
+  color: #00ffcc;
+
+  animation: floatUp 1s ease forwards;
+}
+
+@keyframes floatUp {
+  0% { opacity: 1; transform: translate(-50%, 0); }
+  100% { opacity: 0; transform: translate(-50%, -40px); }
+}
+
+/* ================= POPUP ================= */
+
+.popup-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.75);
+  backdrop-filter: blur(6px);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  z-index: 100;
+}
+
+.popup {
+  background: #0f0f0f;
+  padding: 35px 30px;
+  border-radius: 20px;
+  text-align: center;
+
+  border: 1px solid rgba(255,255,255,0.15);
+  box-shadow: 0 0 40px rgba(0,255,200,0.15);
+
+  color: white;
+  max-width: 320px;
+  width: 90%;
+
+  animation: popupScale 0.3s ease;
+}
+
+.popup h2 {
+  margin: 0 0 10px;
+  font-size: 24px;
+  color: #00ffcc;
+}
+
+.popup p {
+  color: #bbb;
+  margin-bottom: 20px;
+}
+
+.popup button {
+  padding: 12px 22px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+
+  background: linear-gradient(90deg, #00ffcc, #ff0080);
+  color: black;
+
+  transition: 0.25s;
+}
+
+.popup button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 20px rgba(0,255,200,0.6);
+}
+
+@keyframes popupScale {
+  from {
+    transform: scale(0.7);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 480px) {
+
+  .game-card {
+    padding: 20px;
+  }
+
+  .letter {
+    width: 50px;
+    height: 50px;
+    font-size: 18px;
+  }
+
+  .slot {
+    font-size: 20px;
+  }
+
+}

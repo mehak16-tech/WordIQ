@@ -1,0 +1,60 @@
+const LEVELS = [
+
+  { letters: "APPLE", words: ["APE","PEA","LAP","LEAP","PALE","PEAL","APPLE"] },
+  { letters: "TRAIN", words: ["ANT","TAN","TIN","RAN","ART","RAIN","TRAIN"] },
+  { letters: "BRAIN", words: ["BIN","RAN","AIR","BAR","RAIN","BRAIN"] },
+  { letters: "PLANT", words: ["ANT","TAN","PAN","NAP","PAT","TAP","PLAN","PLANT"] },
+  { letters: "CHAIR", words: ["AIR","ARC","CAR","HIT","HAT","CHAIR"] },
+  { letters: "STONE", words: ["ONE","TON","SON","SET","TEN","NET","NOTE","STONE"] },
+  { letters: "SMILE", words: ["LIE","ELM","MIL","SIM","LIME","MILE","SMILE"] },
+  { letters: "CLOUD", words: ["OLD","LOUD","COLD","COULD","CLOUD"] },
+  { letters: "BRICK", words: ["RIB","ICK","BRICK"] },
+  { letters: "SWEET", words: ["SEE","SET","TEE","WEST","SWEET"] },
+
+  { letters: "LIGHT", words: ["HIT","LIT","TIL","GIT","LIGHT"] },
+  { letters: "BRAVE", words: ["BAR","ARE","EAR","BRA","BRAVE"] },
+  { letters: "SHARE", words: ["HER","HAS","ASH","EAR","ARE","SHARE"] },
+  { letters: "PLANE", words: ["PAN","NAP","PEA","ALE","LAP","PLANE"] },
+  { letters: "GRAPE", words: ["GAP","RAP","PAR","APE","EAR","GRAPE"] },
+  { letters: "CRANE", words: ["CAN","CAR","ARC","EAR","RAN","CRANE"] },
+  { letters: "FRAME", words: ["FAR","ARM","EAR","ARE","FRAME"] },
+  { letters: "SMART", words: ["ART","ARM","SAT","RAM","SMART"] },
+  { letters: "BLEND", words: ["BED","END","LED","DEN","BLEND"] },
+  { letters: "TREND", words: ["TEN","END","RED","NET","TREND"] },
+
+  { letters: "SCORE", words: ["ORE","ROE","CORE","SORE","SCORE"] },
+  { letters: "DRIVE", words: ["RID","RED","DIE","VIE","DRIVE"] },
+  { letters: "PRIDE", words: ["RID","RED","DIE","PER","PRIDE"] },
+  { letters: "SHINE", words: ["HEN","SIN","HIS","SHINE"] },
+  { letters: "SPINE", words: ["PIN","SIN","PEN","SPINE"] },
+  { letters: "BRING", words: ["RING","BIG","BIN","BRING"] },
+  { letters: "THING", words: ["HIT","TIN","THING"] },
+  { letters: "SWING", words: ["WIN","SIN","SWING"] },
+  { letters: "GLASS", words: ["GAS","LAG","SAG","GLASS"] },
+  { letters: "CLASS", words: ["LASS","CALL","CLASS"] },
+
+  { letters: "TRACK", words: ["CAR","ART","TAR","TRACK"] },
+  { letters: "STACK", words: ["CAT","ACT","STACK"] },
+  { letters: "BLACK", words: ["BACK","BALL","BLACK"] },
+  { letters: "WHITE", words: ["HIT","THE","WHITE"] },
+  { letters: "GREEN", words: ["GEN","REE","GREEN"] },
+  { letters: "BROWN", words: ["ROW","OWN","BROWN"] },
+  { letters: "ROUND", words: ["OUR","RUN","ROUND"] },
+  { letters: "SOUND", words: ["SUN","SON","SOUND"] },
+  { letters: "FOUND", words: ["FUN","FUND","FOUND"] },
+  { letters: "BOUND", words: ["BOND","BOUND"] },
+
+  { letters: "MARKET", words: ["MARK","MAKE","TAKE","MARKET"] },
+  { letters: "TARGET", words: ["TAR","GET","RATE","TARGET"] },
+  { letters: "POCKET", words: ["POKE","TOP","PET","POCKET"] },
+  { letters: "ROCKET", words: ["ROCK","TORE","ROCKET"] },
+  { letters: "SOCKET", words: ["SOCK","TOE","SOCKET"] },
+  { letters: "PLANET", words: ["PLAN","PLATE","PLANET"] },
+  { letters: "STREAM", words: ["TEAM","MEAT","STREAM"] },
+  { letters: "MASTER", words: ["TEAM","MEAT","MASTER"] },
+  { letters: "TAMERS", words: ["TEAM","TAME","TAMERS"] },
+  { letters: "DREAMS", words: ["DREAM","READ","DREAMS"] }
+
+];
+
+export default LEVELS;
